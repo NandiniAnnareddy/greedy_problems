@@ -1,0 +1,14 @@
+class Solution:
+    def findContentChildren(self, g: list[int], s: list[int]) -> int:
+        g.sort()
+        s.sort()
+        i = 0  # s
+        j = 0  # g
+        assigned = 0
+        while(i<len(s) and j<len(g)):
+            if s[i]>=g[j]:
+                assigned += 1
+                j += 1
+            i += 1
+        return assigned
+            
