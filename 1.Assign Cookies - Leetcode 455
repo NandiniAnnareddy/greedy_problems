@@ -12,3 +12,20 @@ class Solution:
             i += 1
         return assigned
             
+
+Algorithm:
+1. Sort both arrays g (children's greed factors) and s (cookie sizes) in ascending order.
+2. Initialize two pointers:
+   - i = 0 → Cookie pointer.
+   - j = 0 → Child pointer.
+3. Initialize assigned = 0 to count satisfied children.
+4. Run a while loop while i < len(s) and j < len(g).
+5. If s[i] >= g[j]:
+   - Assign the cookie to the child.
+   - Increment assigned.
+   - Move to the next child (j += 1).
+6. Move to the next cookie (i += 1) in every iteration.
+7. Return assigned.
+
+Time Complexity: (O(nlog n + mlog m))
+Space Complexity: Depends on the sorting implementation.
