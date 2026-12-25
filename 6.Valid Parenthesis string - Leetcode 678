@@ -1,0 +1,28 @@
+class Solution:
+    def checkValidString(self, s: str) -> bool:
+        mini = 0
+        maxi = 0
+        for i in s:
+            if i == '(':
+                mini += 1
+                maxi += 1
+            elif i == ')':
+                mini = max(0, mini - 1)
+                maxi -= 1
+            else:
+                mini = max(0, mini - 1)
+                maxi += 1
+            if maxi < 0:
+                return False
+        return mini == 0
+
+
+
+
+1. Initialize mini = 0 and maxi = 0.
+2. Traverse each character.
+3. If (, increment both mini and maxi.
+4. If ), decrement both, but keep mini at least zero.
+5. If *, decrement mini (if possible) and increment maxi.
+6. If maxi becomes negative, return False.
+7. Finally, if mini == 0, return True; otherwise, return False.
