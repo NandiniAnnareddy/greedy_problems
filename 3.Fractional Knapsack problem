@@ -1,0 +1,18 @@
+class Solution:
+    def fractionalKnapsack(self, val: list[int], wt: list[int], capacity: int) -> float:
+        items = []
+        for i in range(len(val)):
+            items.append((val[i]/wt[i], val[i], wt[i]))
+        items.sort(reverse=True)
+        left_over = capacity
+        max_val = 0
+        for ratio, value, weight in items:
+            if left_over == 0:
+                break
+            if left_over >= weight:
+                max_val += value
+                left_over -= weight
+            else:
+                max_val += (left_over / weight) * value
+                left_over = 0
+        return round(max_val, 6)
