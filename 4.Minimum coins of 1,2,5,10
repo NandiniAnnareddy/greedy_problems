@@ -1,0 +1,14 @@
+class Solution:
+    def findMin(self, n: int) -> int:
+        coins = [10,5,2,1]
+        min_coins = 0
+        i = 0
+        while( n > 0 and i < len(coins) ):
+            reduced = (n//coins[i])
+            min_coins += reduced
+            n -= reduced*coins[i]
+            i += 1
+        return min_coins
+            
+            
+            
