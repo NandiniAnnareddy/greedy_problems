@@ -16,3 +16,24 @@ class Solution:
                 max_val += (left_over / weight) * value
                 left_over = 0
         return round(max_val, 6)
+
+
+
+1. Create an empty list items to store the value/weight ratio, value and weight of each item.
+2. Traverse the given val and wt arrays.
+3. Calculate the ratio for each item using value / weight.
+4. Store each item as a tuple (ratio, value, weight).
+5. Sort the items in descending order based on their ratio.
+6. Initialize:
+   - left_over = capacity
+   - max_val = 0
+7. Traverse the sorted items:
+   - If left_over == 0, stop the loop.
+   - If the item's weight is less than or equal to the remaining capacity:
+     - Add its complete value to max_val.
+     - Subtract its weight from left_over.
+   - Otherwise:
+     - Take only the fraction that fits.
+     - Add the corresponding fractional value to max_val.
+     - Set left_over = 0.
+8. Return max_val rounded to 6 decimal places.
