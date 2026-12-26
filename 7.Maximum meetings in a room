@@ -1,0 +1,29 @@
+class Solution:
+    def maxMeetings(self, s, f):
+        meetings = []
+        for i in range(0,len(s)):
+            meetings.append((s[i],f[i],i+1))
+        meetings.sort(key = lambda x:x[1])
+        ans = []
+        freetime = float("-inf")
+        for i in meetings:
+            if i[0] > freetime :
+                ans.append(i[2])
+                freetime = i[1]
+        answer = sorted(ans)
+        return answer
+
+
+1. Create an empty list meetings.
+2. Traverse the starting and finishing time arrays.
+3. Store each meeting as a tuple (start_time, finish_time, meeting_number).
+4. Sort the meetings in ascending order based on finishing time.
+5. Initialize:
+   - ans = [] to store selected meeting numbers.
+   - freetime = -∞ to track the finishing time of the previously selected meeting.
+6. Traverse the sorted meetings:
+   - If start_time > freetime, select the meeting.
+   - Add its meeting number to ans.
+   - Update freetime with its finishing time.
+7. Sort the selected meeting numbers in ascending order.
+8. Return ans.
